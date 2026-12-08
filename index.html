@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>University Library – Reserve a Book</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to book results</a>
+
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg>
+      University Library
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#" aria-current="page">Find books</a></li>
+        <li><a href="#my-reservations">My reservations</a></li>
+        <li><a href="#help">Opening hours</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="page-title">
+  <div class="hero-inner">
+    <h1 id="page-title">Find a book and reserve it in under a minute</h1>
+    <p>For enrolled students. Search by title, author or subject, then reserve a copy to collect from the circulation desk.</p>
+    <form class="search" role="search" id="searchForm">
+      <div class="field">
+        <label for="q" class="sr" style="position:absolute;left:-999px">Search books</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Try “interaction design” or “Norman”" autocomplete="off">
+      </div>
+      <button class="btn btn-primary" type="submit">Search books</button>
+    </form>
+  </div>
+</section>
+
+<main>
+  <section class="panel" id="results" aria-labelledby="res-title" tabindex="-1">
+    <div class="toolbar"><h2 id="res-title">Available books</h2></div>
+    <div class="chips" role="group" aria-label="Filter by subject" id="chips"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="books" id="books"></ul>
+  </section>
+
+  <aside>
+    <section class="panel" id="my-reservations" aria-labelledby="mr-title">
+      <h2 id="mr-title">My reservations (<span id="mrCount">0</span>)</h2>
+      <p class="hint" id="mrEmpty">Nothing reserved yet. Choose “Reserve” on any available book.</p>
+      <ul class="res-list" id="resList"></ul>
+    </section>
+    <section class="panel" id="help" aria-labelledby="hrs">
+      <h2 id="hrs">Opening hours</h2>
+      <ul class="hours">
+        <li>Monday – Friday: 8:30 am – 6:00 pm</li>
+        <li>Saturday: 9:00 am – 2:00 pm</li>
+        <li>Sunday: closed</li>
+      </ul>
+      <p class="hint">Reserved books are held for 2 days.</p>
+    </section>
+  </aside>
+</main>
+
+<footer>HCI assignment prototype – no real data is stored.</footer>
+
+<!-- Reservation dialog -->
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form class="dlg" id="resForm" novalidate>
+    <h2 id="dlgTitle">Reserve this book</h2>
+    <p class="sub" id="dlgBook"></p>
+    <div class="row">
+      <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" aria-describedby="nameErr" required>
+      <p class="error" id="nameErr" hidden></p>
+    </div>
+    <div class="row">
+      <label for="sid">Student ID <span class="req" aria-hidden="true">*</span></label>
+      <input id="sid" name="sid" type="text" inputmode="numeric" aria-describedby="sidHint sidErr" required>
+      <p class="hint" id="sidHint">6 to 8 digits, for example 2023145.</p>
+      <p class="error" id="sidErr" hidden></p>
+    </div>
+    <div class="row">
+      <label for="date">Collection date <span class="req" aria-hidden="true">*</span></label>
+      <input id="date" name="date" type="date" aria-describedby="dateErr" required>
+      <p class="error" id="dateErr" hidden></p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="cancel">Cancel</button>
+      <button type="submit" class="btn btn-primary">Reserve book</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
